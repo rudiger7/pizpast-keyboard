@@ -60,7 +60,7 @@ Files: `firmware/pizpast/ol/{keyboard.json, translate.h, ol.c, keymaps/<lang>/{k
 ## Status (2026-11-12)
 
 - The `us_intl` and `it` firmwares are flashed and tested on hardware (Linux, US-International and Italian, 2026-11-10): they behave correctly.
-- UK firmware (2026-11-12): written, not compiled, not flashed, not tested.
+- UK firmware (2026-11-12): builds in CI (all three firmwares green on 2026-11-12), not flashed, not tested.
 - Main development OS: Linux.
 
 ## Next steps
@@ -77,7 +77,7 @@ Files: `firmware/pizpast/ol/{keyboard.json, translate.h, ol.c, keymaps/<lang>/{k
 - [x] Repeat on Italian (`pizpast_ol_it.uf2`): also AltGr+a/e/i/o/u = à è ì ò ù, Shift+AltGr+E = é.
 - [ ] Open stock Vial: unlock works, layers 1-3 show tables, edits take effect.
 - [ ] Linux needs the Vial udev rule for hidraw access (see get.vial.today Linux instructions).
-- [ ] UK firmware (`uk`): CI build green.
+- [x] UK firmware (`uk`): CI build green.
 - [ ] Flash `pizpast_ol_uk.uf2`, set the OS to UK extended (Linux: "English (UK, extended, Windows)").
 - [ ] Each Shift symbol: `! " @ $ % ^ & ( ) =`, `+ ?`, `[ { ] }`, `, ; . : - _`, `< >`, `' *`, `/ \ |`, `€ #`.
 - [ ] `€ # | \ @ ~` (`~` is AltGr on the `€ #` key).
