@@ -1,6 +1,6 @@
 # AGENTS.md — PizPast Keyboard
 
-Context for any agent working here (Claude Code, opencode, chat). Read this first, then `docs/translator.md`.
+Context for any agent working here (Claude Code, chat). Read this first, then `docs/translator.md`.
 
 ## The project
 

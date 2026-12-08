@@ -14,8 +14,6 @@ exists, so the automatic fallback is off). Keep that line first.
   before planning (this repo, the sibling repo, vial-gui / vial-qmk sources), so
   the main session keeps only the findings.
 - **`executor`** (Sonnet): carries out the plan, commits after each step.
-- **DeepSeek via opencode**: cheap executor for well-scoped steps — skill
-  `opencode-delegation`.
 - At the end, the main session reviews the diff against the plan before
   reporting done.
 - Briefs for subagents and sessions point to the `AGENTS.md` sections to read
@@ -48,4 +46,3 @@ call or on a started session).
 | `executor`, routine planned step | Sonnet | medium (frontmatter default) |
 | `executor`, hard step (tricky logic, cross-file, subtle bugs) | Sonnet | high |
 | Doc-writing / verification sessions | Sonnet | high |
-| DeepSeek | opencode | `#max` |
