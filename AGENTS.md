@@ -44,7 +44,7 @@ Files: `firmware/pizpast/ol/{keyboard.json, translate.h, ol.c, keymaps/<lang>/{k
 | 5-7 | free (`DYNAMIC_KEYMAP_LAYER_COUNT 8`) |
 
 - Tables are never activated. `KC_TRNS` = no translation. Other entries are sent with the user's Shift/RALT removed and the entry's own mods applied (`register_code16`).
-- Engine is in `process_record_kb` (`ol.c`). It only applies to keys resolving to layer 0 and is skipped while Ctrl/LAlt/GUI are held. One active translated key at a time. Suppressed mods are restored on release, and modifier releases are tracked. Auto-repeat works.
+- Engine is in `process_record_kb` (`ol.c`). It only applies to keys resolving to layer 0 and is skipped while Ctrl/LAlt/GUI are held. One active translated key at a time. Suppressed mods are restored on release, and modifier releases are tracked (real modifiers, held mod-taps and one-shot modifiers). Held mod-tap and layer-tap keys, one-shot modifiers and tap dance keys pass through untranslated; a tapped mod-tap or layer-tap is translated like any key (`.claude/plans/tap-hold.md`). Auto-repeat works.
 - Keymaps use QMK `keymap_extras` names (`IT_*` from `keymap_italian.h`, `UK_*` from `keymap_uk.h`).
 - `vial.json` `pizpast.firmware` is `us_intl`, `it` or `uk`; `host_layout` is `"US - International (QWERTY)"`, `"Italian (QWERTY)"` or `"UK - Extended (QWERTY)"`. All firmwares share one Vial UID (same `config.h`); the app tells them apart by `pizpast.firmware`.
 - `vial.json` has an extra field for the future app: `"pizpast": {"firmware", "host_layout", "tables": {"shift":1,"altgr":2,"shift_altgr":3}, "fn_layer": 4}`. vial-qmk embeds vial.json LZMA-compressed, extra fields preserved.
@@ -66,7 +66,7 @@ Files: `firmware/pizpast/ol/{keyboard.json, translate.h, ol.c, keymaps/<lang>/{k
 ## Next steps
 
 ### 0. Start here: tap-and-hold keys and the translator
-- [ ] **The first fix of the next session**: `.claude/plans/tap-hold.md`. A mod-tap or layer-tap key on layer 0 loses its hold while Shift or AltGr is down if its position has a table entry, and a mod-tap acting as Shift or AltGr can leave that modifier stuck. Found 2026-11-13 by reading `ol.c`, not reproduced on hardware yet; the plan has the cause, a sketched fix (a few lines in `process_record_kb`) and the tests. The app (`../pizpast-vial`) is getting a picker that makes such keys easy to create.
+- [ ] **Waiting for CI and the user's hardware test**: `.claude/plans/tap-hold.md`. The fix is written (2026-12-08, step 2; checked on the host only, not built for the RP2040). Original finding: A mod-tap or layer-tap key on layer 0 loses its hold while Shift or AltGr is down if its position has a table entry, and a mod-tap acting as Shift or AltGr can leave that modifier stuck. Found 2026-11-13 by reading `ol.c`, not reproduced on hardware yet; the plan has the cause, a sketched fix (a few lines in `process_record_kb`) and the tests. The app (`../pizpast-vial`) is getting a picker that makes such keys easy to create.
 
 ### 1. Flash and test the firmware
 - [x] Flash `pizpast_ol_us_intl.uf2`, set the OS to US-International (Linux: "English (US, intl., with dead keys)").

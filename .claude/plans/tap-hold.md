@@ -130,6 +130,33 @@ held.
 
 Verify: the build of all three firmwares (`AGENTS.md` `Build`, CI).
 
+**Written 2026-12-08, before step 1** (step 1 can still be done on the
+firmware flashed today, before flashing this one). What was decided from the
+sources instead of from step 1: a held one-shot modifier needs the same
+release tracking, because `action.c` (`MODS_ONESHOT`, `tap_count == 0`)
+calls `register_mods` on its press and `unregister_mods` on its release,
+exactly like a held mod-tap; and a one-shot key is let through whole, also
+when tapped, since a tapped one arms a modifier and types nothing. So
+`process_record_kb` now lets through, before the table lookup, a held
+mod-tap or layer-tap (`tap.count == 0`), any one-shot modifier and any tap
+dance key, and on the release of a mod-tap or one-shot clears its modifiers
+from `suppressed` (`mods_of` turns the five bits into eight).
+
+Checked on the host only: `ol.c` compiles with `gcc -Wall -Wextra -Werror`
+against vial-qmk's own `keycodes.h`, `quantum_keycodes.h` and `modifiers.h`
+(the rest stubbed), and a harness that replays key sequences through
+`process_record_kb`, with QMK's handling of the keys it lets through
+modelled after `action.c`, gives: the old `ol.c` loses the hold of a held
+`LCTL_T` and of a held `LT` with Shift down, translates a `TD(0)`, and
+leaves Shift on after releasing a held `LSFT_T` or `OSM(MOD_LSFT)` before
+the translated key; the new one does none of these, and a tapped `LCTL_T`
+with Shift, Shift plus a plain translated key, and Shift held after the key
+behave as before. **Not built for the RP2040 yet**: the CI build runs after
+a push (no local vial-qmk toolchain), and only then is this step ticked.
+Known edge left as it is: two keys holding the same modifier on the same
+side (a real left Shift and an `LSFT_T`) share one bit, so releasing either
+forgets the suppressed Shift, as two real left Shifts did already.
+
 ### [ ] 3. Test on hardware (the user)
 
 Flash; repeat step 1 (now: Ctrl+Shift, and no stuck Shift); then the

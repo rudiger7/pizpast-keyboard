@@ -30,6 +30,10 @@ Rules:
 - Only keys coming from layer 0 are translated. Fn-layer keys (arrows, F-keys) are untouched.
 - No translation while Ctrl, left Alt or Win/GUI is held, so shortcuts like Ctrl+Shift+T keep working.
 - Holding a translated key auto-repeats. Rolling several translated keys with Shift held (`()`) works.
+- A tap-and-hold key on layer 0 (mod-tap such as `LCTL_T(KC_2)`, layer-tap such as `LT(4, KC_SPC)`): tapped, it is translated like any key, so Shift plus a tap gives the table's character; held, it does its hold (Ctrl, the layer), also while Shift or AltGr is down. QMK decides tap or hold before the translator sees the key.
+- One-shot modifier keys (`OSM(MOD_LSFT)`) and tap dance keys (`TD(0)`) are never translated. A tap dance's outputs are sent by the firmware without a key position, so the tables never see them.
+- Releasing a held mod-tap or one-shot modifier counts as releasing that modifier, like a real one, so Shift or AltGr never stays stuck after a translated key.
+- QMK key overrides run after the translator: a key press the tables translated is never changed by a key override. On a key with a table entry, the table wins.
 
 ## Editing in Vial
 

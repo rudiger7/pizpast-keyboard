@@ -49,6 +49,13 @@ static bool same_key(keypos_t a, keypos_t b) {
     return a.row == b.row && a.col == b.col;
 }
 
+// A mod-tap or one-shot keycode keeps its modifiers in five bits: Ctrl,
+// Shift, Alt, Gui, and a fifth that makes them the right-hand ones. Turn them
+// into the eight-bit mask of get_mods(), as action.c does (`mods << 4`).
+static uint8_t mods_of(uint8_t five) {
+    return (five & 0x10) ? (uint8_t)((five & 0x0F) << 4) : (uint8_t)(five & 0x0F);
+}
+
 bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
     if (!process_record_user(keycode, record)) return false;
 
@@ -59,6 +66,26 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
     // already let go of.
     if (IS_MODIFIER_KEYCODE(keycode)) {
         if (!pressed) suppressed &= ~MOD_BIT(keycode);
+        return true;
+    }
+
+    // Keys that are not characters go to QMK untranslated: a mod-tap or
+    // layer-tap that QMK resolved as a hold (record->tap.count is 0 for a
+    // hold, 1 or more for a tap; QMK decides before calling us), a one-shot
+    // modifier (tapped it arms a modifier, held it is one) and a tap dance
+    // (its outputs are sent without a matrix position anyway). Releasing a
+    // held mod-tap or a one-shot releases its modifiers, so they count as
+    // released like a real modifier's above. A tapped mod-tap or layer-tap
+    // goes on below and is translated like any key.
+    bool held_tap_hold = (IS_QK_MOD_TAP(keycode) || IS_QK_LAYER_TAP(keycode)) && record->tap.count == 0;
+    if (held_tap_hold || IS_QK_ONE_SHOT_MOD(keycode) || IS_QK_TAP_DANCE(keycode)) {
+        if (pressed) {
+            restore_mods();
+        } else if (IS_QK_MOD_TAP(keycode)) {
+            suppressed &= ~mods_of(QK_MOD_TAP_GET_MODS(keycode));
+        } else if (IS_QK_ONE_SHOT_MOD(keycode)) {
+            suppressed &= ~mods_of(QK_ONE_SHOT_MOD_GET_MODS(keycode));
+        }
         return true;
     }
 
