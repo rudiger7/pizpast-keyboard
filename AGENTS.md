@@ -28,7 +28,7 @@ A self-built 59-key keyboard (project restarted in Nov 2026).
 - Italian capitals È/É/À/Ò/Ù: Caps Lock + AltGr+vowel (libxkbcommon uppercases è etc.). Linux only, accepted (2026-11-10); no firmware macro.
 - **vial-qmk used unmodified**, pinned to commit `dd43959ae5c08d8a28d38a1acf7b04e86b14a344` (2026-07-26). `firmware/pizpast/` is copied into `vial-qmk/keyboards/` at build time. No QMK fork.
 - **No vial-gui fork.** vial-gui is barely maintained (3 commits in the year to Nov 2026, Python 3.6 + fbs toolchain). An earlier fork is abandoned. Use the official repo https://github.com/vial-kb/vial-gui only as protocol reference (`src/main/python/protocol/`, `keycodes/`), and vial-qmk `quantum/vial.c`, `quantum/via.c`.
-- Firmware stays Vial-compatible, so stock Vial still works for macros/combos/tap dance. The own app doesn't need feature parity.
+- Firmware stays Vial-compatible. The own app (`../pizpast-vial`) is meant to replace stock Vial for this keyboard (decided 2026-11-12, see its `AGENTS.md`); until it has macros, combos and tap dance, stock Vial still works for those.
 
 ## Firmware design (the translator)
 
@@ -64,6 +64,9 @@ Files: `firmware/pizpast/ol/{keyboard.json, translate.h, ol.c, keymaps/<lang>/{k
 - Main development OS: Linux.
 
 ## Next steps
+
+### 0. Start here: tap-and-hold keys and the translator
+- [ ] **The first fix of the next session**: `.claude/plans/tap-hold.md`. A mod-tap or layer-tap key on layer 0 loses its hold while Shift or AltGr is down if its position has a table entry, and a mod-tap acting as Shift or AltGr can leave that modifier stuck. Found 2026-11-13 by reading `ol.c`, not reproduced on hardware yet; the plan has the cause, a sketched fix (a few lines in `process_record_kb`) and the tests. The app (`../pizpast-vial`) is getting a picker that makes such keys easy to create.
 
 ### 1. Flash and test the firmware
 - [x] Flash `pizpast_ol_us_intl.uf2`, set the OS to US-International (Linux: "English (US, intl., with dead keys)").
